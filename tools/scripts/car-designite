@@ -1,0 +1,44 @@
+#!/bin/sh
+set -eu
+
+OUTPUT=$(mktemp -d /analysis/designite.XXXXXX)
+LOG="${OUTPUT}.log"
+
+echo "Designite output: $OUTPUT"
+echo "Designite log: $LOG"
+
+cd /opt/designite
+
+RC=0
+
+/opt/java/bin/java \
+    -jar DesigniteJava.jar \
+    -i /workspace \
+    -o "$OUTPUT" \
+    > "$LOG" 2>&1 || RC=$?
+
+if [ "$RC" -ne 0 ]; then
+    tail -30 "$LOG"
+    exit "$RC"
+fi
+
+if grep -Eqi \
+    'IOException while validating license|detailed results are disabled' \
+    "$LOG"
+then
+    echo "ERROR: DesigniteJava license validation failed."
+    exit 3
+fi
+
+for FILE in ArchitectureSmells.csv DesignSmells.csv TypeMetrics.csv
+do
+    if [ ! -s "$OUTPUT/$FILE" ]; then
+        echo "ERROR: Missing analysis artifact: $FILE"
+        exit 4
+    fi
+done
+
+echo "DesigniteJava analysis completed."
+echo "Results: $OUTPUT"
+
+ls -lh "$OUTPUT"

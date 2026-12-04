@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+HEAD=$(git -C /workspace rev-parse HEAD)
+
+if [ "$HEAD" != "$CAR_HISTORICAL_COMMIT" ]; then
+    echo "ERROR: Historical HEAD has changed."
+    exit 2
+fi
+
+exec "$CAR_REPRODUCE_SCRIPT"

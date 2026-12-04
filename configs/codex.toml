@@ -1,0 +1,17 @@
+default_permissions = "car"
+approval_policy = "never"
+web_search = "disabled"
+
+[features]
+network_proxy = false
+
+[permissions.car.filesystem]
+":root" = "read"
+"/workspace" = "write"
+"/analysis" = "write"
+"/tmp" = "write"
+"/benchmark/repositories" = "write"
+"/home/car/.codex/auth.json" = "deny"
+
+[permissions.car.network]
+enabled = true

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Credentials and local configuration
+.env
+.env.*
+auth.json
+.config
+
+# Experimental artifacts
+experiments/
+validation/
+logs/
+*.log
+
+# External tools
+tools/bin/
+*.jar
