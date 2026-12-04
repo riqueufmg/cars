@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from tools.csv_utils import dict_reader
 import json
 import shutil
 import time
@@ -32,7 +33,7 @@ def load_candidates(benchmark_root):
 
     with evidence.open() as file:
 
-        for row in csv.DictReader(file):
+        for row in dict_reader(file):
 
             if row["Status"].strip().upper() != "PASS":
                 continue

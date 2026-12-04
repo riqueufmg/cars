@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import csv
+from tools.csv_utils import dict_reader
 import math
 
 
@@ -26,7 +27,7 @@ def load_package_metrics(
     ) as f:
 
         rows = [
-            row for row in csv.DictReader(f)
+            row for row in dict_reader(f)
             if row["Package"].strip() == target_name
         ]
 

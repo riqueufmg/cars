@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+from tools.csv_utils import dict_reader
 from pathlib import Path
 from typing import Any
 
@@ -21,7 +22,7 @@ def _norm_key(value: Any) -> str:
 
 def _read_csv_rows(path: Path) -> list[dict[str, str]]:
     with path.open("r", encoding="utf-8-sig", errors="replace", newline="") as f:
-        reader = csv.DictReader(f)
+        reader = dict_reader(f)
         return [dict(row) for row in reader]
 
 

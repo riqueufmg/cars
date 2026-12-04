@@ -391,6 +391,7 @@ def evaluate_designite(
 ) -> dict:
 
     import csv
+    from tools.csv_utils import dict_reader
     import time
 
     from tools.subprocess_utils import run_command
@@ -550,7 +551,7 @@ def evaluate_designite(
                     newline="",
                 ) as f:
 
-                    reader = csv.DictReader(f)
+                    reader = dict_reader(f)
 
                     if not reader.fieldnames:
                         invalid_files.append(filename)
@@ -560,7 +561,12 @@ def evaluate_designite(
                         1 for _ in reader
                     )
 
-            except (OSError, UnicodeError, csv.Error):
+            except (OSError, UnicodeError, csv.Error) as exc:
+                print(
+                    f"Invalid CSV {path}: "
+                    f"{type(exc).__name__}: {exc}",
+                    flush=True,
+                )
                 invalid_files.append(filename)
 
         license_failed = any(
@@ -870,6 +876,7 @@ def evaluate_metrics(
 ) -> dict:
 
     import csv
+    from tools.csv_utils import dict_reader
     import math
 
     from agents import SMELLS
@@ -936,7 +943,7 @@ def evaluate_metrics(
             newline="",
         ) as f:
 
-            rows = list(csv.DictReader(f))
+            rows = list(dict_reader(f))
 
         matches = []
 
